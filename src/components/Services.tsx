@@ -10,7 +10,7 @@ const services = [
   {
     title: "Réseaux & Systèmes",
     desc: "Des infrastructures performantes, pensées pour durer et évoluer.",
-    path: "M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16 M4 18h.01 M12 14a5 5 0 0 1 5 5 M12 10a9 9 0 0 1 9 9",
+    path: "M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5ZM4 13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4ZM7 6h.01M7 14h.01",
     items: ["Architecture & commutation (VLAN, Stacking)", "Solutions Wi-Fi professionnelles", "Administration systèmes (Active Directory, Cloud)", "Supervision 24/7"],
   },
   {
