@@ -21,7 +21,16 @@ const reasons = [
   },
 ];
 
-const techs = ["Cisco", "Aruba", "Sophos", "FortiGate", "Wazuh", "Active Directory", "VMware", "Microsoft 365"];
+const techs = [
+  { name: "Cisco", logo: "/logos/cisco.svg" },
+  { name: "Aruba", mono: "AR" },
+  { name: "Sophos", mono: "S" },
+  { name: "FortiGate", logo: "/logos/fortinet.svg" },
+  { name: "Wazuh", mono: "W" },
+  { name: "Active Directory", mono: "AD" },
+  { name: "VMware", logo: "/logos/vmware.svg" },
+  { name: "Microsoft 365", mono: "M365" },
+];
 
 export default function WhyUs() {
   return (
@@ -60,11 +69,28 @@ export default function WhyUs() {
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
             Technologies &amp; partenaires
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {techs.map((t) => (
-              <span key={t} className="font-display text-base font-semibold tracking-wide text-slate-300/80 transition hover:text-cyan-300">
-                {t}
-              </span>
+              <div
+                key={t.name}
+                className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.07] bg-navy-900/50 px-4 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/[0.05]"
+              >
+                {t.logo ? (
+                  <img
+                    src={t.logo}
+                    alt={`Logo ${t.name}`}
+                    loading="lazy"
+                    className="h-9 w-auto max-w-[120px] object-contain opacity-70 brightness-0 invert transition group-hover:opacity-100"
+                  />
+                ) : (
+                  <span className="flex h-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-600/20 px-3 font-display text-sm font-bold tracking-wider text-cyan-300 ring-1 ring-inset ring-cyan-400/25 transition group-hover:text-cyan-200">
+                    {t.mono}
+                  </span>
+                )}
+                <span className="text-sm font-semibold tracking-wide text-slate-300 transition group-hover:text-white">
+                  {t.name}
+                </span>
+              </div>
             ))}
           </div>
         </div>
