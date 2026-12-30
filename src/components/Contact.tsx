@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 // Captcha anti-robot (Cloudflare Turnstile, équivalent "Je ne suis pas un robot").
-// ⚠️ Remplacer par la vraie clé : dash.cloudflare.com > Turnstile > Add site (gratuit),
-// domaines : sannad-tech.vercel.app + localhost. Clé de test ci-dessous = toujours passe.
+// Widget "Sannad Tech Contact" — hostnames : sannad-tech.vercel.app, localhost.
 const TURNSTILE_SITE_KEY =
-  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) || "1x00000000000000000000AA";
+  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) || "0x4AAAAAAHJPSBxdVCgrNXaJ";
 
 declare global {
   interface Window {
