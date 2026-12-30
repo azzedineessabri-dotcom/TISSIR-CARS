@@ -82,11 +82,12 @@ export default function WhyUs() {
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
             Technologies &amp; partenaires
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {techs.map((t) => (
+          <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="animate-marquee flex w-max gap-4 pr-4">
+            {[...techs, ...techs].map((t, i) => (
               <div
-                key={t.name}
-                className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.07] bg-navy-900/50 px-4 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/[0.05]"
+                key={`${t.name}-${i}`}
+                className="group flex w-44 shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.07] bg-navy-900/50 px-4 py-6 transition-all duration-300 hover:border-cyan-400/30 hover:bg-white/[0.05]"
               >
                 {t.logo ? (
                   <img
@@ -105,6 +106,7 @@ export default function WhyUs() {
                 </span>
               </div>
             ))}
+            </div>
           </div>
         </div>
       </div>
