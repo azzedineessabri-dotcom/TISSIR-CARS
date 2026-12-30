@@ -34,17 +34,8 @@ export default function Header() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-        <Link to="/" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-navy-600 shadow-lg shadow-cyan-500/30">
-            <svg viewBox="0 0 24 24" className="h-6 w-6 text-white" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2 19 5v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5Z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-base font-extrabold tracking-tight text-white">Sannad Tech</span>
-            <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-cyan-400">Solutions</span>
-          </span>
+        <Link to="/" className="flex items-center gap-3" aria-label="Sannad Tech Solutions">
+          <img src="/logo-sts.jpg" alt="Sannadtech Solutions — STS" className="h-12 w-auto rounded-lg object-contain" />
         </Link>
 
         <div className="hidden items-center gap-8 lg:flex">

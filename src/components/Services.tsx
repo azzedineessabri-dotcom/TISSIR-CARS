@@ -1,80 +1,69 @@
+import { Link } from "react-router-dom";
+
 const services = [
   {
-    icon: "🔒",
     title: "Cybersécurité",
-    accent: "from-rose-500 to-red-500",
-    items: [
-      "Audit de sécurité",
-      "Protection périmétrique (Firewalls)",
-      "Détection des menaces (EDR / SIEM)",
-      "Sécurisation des données",
-    ],
+    desc: "Protégez vos systèmes et vos données contre les menaces modernes.",
+    path: "M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z M9 12l2 2 4-4",
+    items: ["Audit de sécurité", "Protection périmétrique (Firewalls)", "Détection des menaces (EDR / SIEM)", "Sécurisation des données"],
   },
   {
-    icon: "🌐",
     title: "Réseaux & Systèmes",
-    accent: "from-cyan-500 to-sky-500",
-    items: [
-      "Architecture & commutation (VLAN, Stacking)",
-      "Solutions Wi-Fi professionnelles",
-      "Administration systèmes (Active Directory, Cloud)",
-      "Supervision 24/7",
-    ],
+    desc: "Des infrastructures performantes, pensées pour durer et évoluer.",
+    path: "M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16 M4 18h.01 M12 14a5 5 0 0 1 5 5 M12 10a9 9 0 0 1 9 9",
+    items: ["Architecture & commutation (VLAN, Stacking)", "Solutions Wi-Fi professionnelles", "Administration systèmes (Active Directory, Cloud)", "Supervision 24/7"],
   },
   {
-    icon: "🛠️",
     title: "Support & Maintenance",
-    accent: "from-amber-500 to-orange-500",
-    items: [
-      "Support technique (Helpdesk)",
-      "Maintenance préventive & curative",
-      "Gestion de parc informatique",
-      "Infogérance sur mesure",
-    ],
+    desc: "Un helpdesk réactif et une maintenance qui anticipe les pannes.",
+    path: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.5-.5-.5-2.5 2.6-2.6Z",
+    items: ["Support technique (Helpdesk)", "Maintenance préventive & curative", "Gestion de parc informatique", "Infogérance sur mesure"],
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="relative bg-slate-50 py-24">
+    <section id="services" className="relative bg-slate-50 py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-bold uppercase tracking-widest text-cyan-600">
-            Nos domaines d'expertise
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">
+            <span className="h-px w-8 bg-cyan-500" /> Nos domaines d'expertise <span className="h-px w-8 bg-cyan-500" />
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-[2.6rem] sm:leading-tight">
             Des services complets pour toute votre infrastructure
           </h2>
-          <p className="mt-4 text-lg text-slate-600">
-            Trois piliers complémentaires pour bâtir, protéger et maintenir votre
-            système d'information.
+          <p className="mt-4 text-lg leading-relaxed text-slate-500">
+            Trois piliers complémentaires pour bâtir, protéger et maintenir votre système d'information.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-7 md:grid-cols-3">
-          {services.map((s) => (
-            <div
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {services.map((s, i) => (
+            <article
               key={s.title}
-              className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+              className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 shadow-[0_2px_20px_rgba(8,18,38,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-200 hover:shadow-[0_24px_50px_-12px_rgba(8,18,38,0.18)]"
             >
-              <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${s.accent}`} />
-              <div
-                className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${s.accent} text-3xl shadow-lg`}
-              >
-                {s.icon}
+              <span className="pointer-events-none absolute -right-3 -top-6 font-display text-[6rem] font-bold leading-none text-slate-900/[0.04] transition group-hover:text-cyan-500/[0.08]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-900 text-cyan-300 shadow-lg shadow-navy-900/20 transition group-hover:bg-cyan-500 group-hover:text-white">
+                <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={s.path} /></svg>
               </div>
-              <h3 className="mt-6 text-xl font-extrabold text-navy-900">{s.title}</h3>
-              <ul className="mt-5 space-y-3">
+              <h3 className="relative mt-6 text-xl font-bold text-navy-900">{s.title}</h3>
+              <p className="relative mt-2 text-[15px] leading-relaxed text-slate-500">{s.desc}</p>
+              <ul className="relative mt-6 flex-1 space-y-3 border-t border-slate-100 pt-6">
                 {s.items.map((it) => (
-                  <li key={it} className="flex items-start gap-3 text-sm text-slate-600">
-                    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-cyan-500" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m5 12 4 4L19 7" />
-                    </svg>
+                  <li key={it} className="flex items-start gap-3 text-sm leading-relaxed text-slate-600">
+                    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-cyan-500" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 7" /></svg>
                     {it}
                   </li>
                 ))}
               </ul>
-            </div>
+              <Link to="/contact" className="relative mt-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition hover:text-cyan-600">
+                En savoir plus
+                <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </Link>
+            </article>
           ))}
         </div>
       </div>

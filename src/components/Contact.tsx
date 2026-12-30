@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 const contactInfo = [
-  { icon: "📍", label: "Adresse", value: "Casablanca, Maroc" },
-  { icon: "📞", label: "Téléphone", value: "+212 5 XX XX XX XX" },
-  { icon: "✉️", label: "Email", value: "contact@sannadtechsolutions.com" },
+  { label: "Adresse", value: "Casablanca, Maroc", path: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" },
+  { label: "Téléphone", value: "+212 6 95 53 11 19", path: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z" },
+  { label: "Email", value: "sannadtechsolutions@gmail.com", path: "M2 4h20v16H2z M22 7l-10 6L2 7" },
 ];
 
 export default function Contact() {
@@ -35,8 +35,8 @@ export default function Contact() {
             <div className="mt-10 space-y-5">
               {contactInfo.map((c) => (
                 <div key={c.label} className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 text-xl">
-                    {c.icon}
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-cyan-300">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d={c.path} /></svg>
                   </div>
                   <div>
                     <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -95,7 +95,7 @@ export default function Contact() {
 
               {sent && (
                 <p className="rounded-xl bg-green-50 px-4 py-3 text-center text-sm font-medium text-green-700">
-                  ✅ Merci ! Votre message a bien été envoyé. Nous vous recontactons rapidement.
+                  Merci ! Votre message a bien été envoyé. Nous vous recontactons rapidement.
                 </p>
               )}
             </form>

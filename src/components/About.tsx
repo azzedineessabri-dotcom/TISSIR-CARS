@@ -20,8 +20,8 @@ export default function About() {
               }}
             />
             <div className="relative">
-              <span className="text-5xl">🤝</span>
-              <p className="mt-6 text-xl font-semibold leading-snug text-white">
+              <span className="font-display text-7xl font-bold leading-none text-cyan-400/70">&ldquo;</span>
+              <p className="mt-2 text-xl font-semibold leading-snug text-white">
                 « Concentrez-vous sur votre cœur de métier. Nous gérons la complexité
                 technique en toute sérénité. »
               </p>

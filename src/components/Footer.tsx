@@ -14,17 +14,8 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <Link to="/" className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-navy-600">
-                <svg viewBox="0 0 24 24" className="h-6 w-6 text-white" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2 19 5v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5Z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="text-base font-extrabold text-white">Sannad Tech</span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-cyan-400">Solutions</span>
-              </span>
+            <Link to="/" className="inline-block" aria-label="Sannad Tech Solutions">
+              <img src="/logo-sts.jpg" alt="Sannadtech Solutions — STS" className="h-20 w-auto rounded-xl object-contain" />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
               Ingénierie systèmes, réseaux et cybersécurité. Des infrastructures fiables,
@@ -47,10 +38,23 @@ export default function Footer() {
 
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-white">Contact</h4>
-            <ul className="mt-5 space-y-3 text-sm text-slate-400">
-              <li>📍 Casablanca, Maroc</li>
-              <li>📞 +212 5 XX XX XX XX</li>
-              <li>✉️ contact@sannadtechsolutions.com</li>
+            <ul className="mt-5 space-y-3.5 text-sm text-slate-400">
+              <li className="flex items-center gap-3">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                Casablanca, Maroc
+              </li>
+              <li>
+                <a href="tel:+212695531119" className="flex items-center gap-3 transition-colors hover:text-cyan-300">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z" /></svg>
+                  +212 6 95 53 11 19
+                </a>
+              </li>
+              <li>
+                <a href="mailto:sannadtechsolutions@gmail.com" className="flex items-center gap-3 transition-colors hover:text-cyan-300">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-cyan-400" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+                  sannadtechsolutions@gmail.com
+                </a>
+              </li>
             </ul>
           </div>
         </div>
