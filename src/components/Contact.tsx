@@ -24,6 +24,8 @@ const contactInfo = [
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [captchaError, setCaptchaError] = useState(false);
   const captchaRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
@@ -51,8 +53,9 @@ export default function Contact() {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitError(null);
     const token =
       widgetIdRef.current !== null && window.turnstile
         ? window.turnstile.getResponse(widgetIdRef.current)
@@ -61,9 +64,27 @@ export default function Contact() {
       setCaptchaError(true);
       return;
     }
-    setSent(true);
-    window.turnstile?.reset(widgetIdRef.current ?? undefined);
-    setTimeout(() => setSent(false), 5000);
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...data, token }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || "failed");
+      setSent(true);
+      e.currentTarget.reset();
+      setTimeout(() => setSent(false), 6000);
+    } catch {
+      setSubmitError(
+        "Impossible d'envoyer le message pour le moment. Réessayez ou contactez-nous au +212 6 95 53 11 19."
+      );
+    } finally {
+      setSending(false);
+      window.turnstile?.reset(widgetIdRef.current ?? undefined);
+    }
   };
 
   return (
@@ -116,6 +137,15 @@ export default function Contact() {
           {/* Right: form */}
           <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Honeypot anti-bot (invisible pour les humains) */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                aria-hidden="true"
+              />
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Nom" name="nom" placeholder="Votre nom" />
                 <Field label="Entreprise" name="entreprise" placeholder="Votre société" />
@@ -149,10 +179,17 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-gradient-to-r from-navy-700 to-navy-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy-600/30 transition-transform hover:scale-[1.02]"
+                disabled={sending}
+                className="w-full rounded-xl bg-gradient-to-r from-navy-700 to-navy-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy-600/30 transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Envoyer ma demande
+                {sending ? "Envoi en cours…" : "Envoyer ma demande"}
               </button>
+
+              {submitError && (
+                <p className="rounded-xl bg-red-50 px-4 py-3 text-center text-sm font-medium text-red-700">
+                  {submitError}
+                </p>
+              )}
 
               {sent && (
                 <p className="rounded-xl bg-green-50 px-4 py-3 text-center text-sm font-medium text-green-700">
