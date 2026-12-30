@@ -3,10 +3,10 @@ import About from "../components/About";
 import CTA from "../components/CTA";
 
 const values = [
-  { icon: "🎓", title: "Expertise", desc: "Des ingénieurs certifiés sur les technologies leaders du marché." },
-  { icon: "🤝", title: "Proximité", desc: "Un accompagnement humain et un interlocuteur dédié à votre projet." },
-  { icon: "🔐", title: "Confidentialité", desc: "Le respect et la protection de vos données comme priorité absolue." },
-  { icon: "🚀", title: "Innovation", desc: "Une veille permanente pour des solutions toujours à la pointe." },
+  { path: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z M8.5 14 7 22l5-3 5 3-1.5-8", title: "Expertise", desc: "Des ingénieurs certifiés sur les technologies leaders du marché." },
+  { path: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75", title: "Proximité", desc: "Un accompagnement humain et un interlocuteur dédié à votre projet." },
+  { path: "M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2", title: "Confidentialité", desc: "Le respect et la protection de vos données comme priorité absolue." },
+  { path: "M9 18h6 M10 22h4 M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z", title: "Innovation", desc: "Une veille permanente pour des solutions toujours à la pointe." },
 ];
 
 const milestones = [
@@ -41,8 +41,8 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 text-2xl">
-                  {v.icon}
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-900 text-cyan-300">
+                  <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={v.path} /></svg>
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-navy-900">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">{v.desc}</p>

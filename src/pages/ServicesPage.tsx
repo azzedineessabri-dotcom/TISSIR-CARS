@@ -4,17 +4,17 @@ import CTA from "../components/CTA";
 
 const offers = [
   {
-    icon: "🏢",
+    path: "M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16 M2 21h20 M16 9h4a2 2 0 0 1 2 2v10 M7 7h2m-2 4h2m-2 4h2m5-4h1m-1 4h1",
     title: "PME & TPE",
     desc: "Des solutions clé en main, économiques et fiables pour digitaliser et sécuriser votre activité.",
   },
   {
-    icon: "🏭",
+    path: "M2 20h20 M4 20V10l6 4V10l6 4V4h4v16 M7 16h.01M11 16h.01M15 16h.01M19 16h.01",
     title: "Entreprises & Industries",
     desc: "Des architectures réseau robustes, haute disponibilité et conformité aux normes de sécurité.",
   },
   {
-    icon: "☁️",
+    path: "M17.5 19a4.5 4.5 0 0 0 .42-8.98 6 6 0 0 0-11.7 1.62A4 4 0 0 0 6.5 19h11Z M12 12v6 m-2.5-2.5L12 13l2.5 2.5",
     title: "Cloud & Hybride",
     desc: "Migration, administration et sécurisation de vos environnements cloud et hybrides.",
   },
@@ -48,8 +48,8 @@ export default function ServicesPage() {
                 key={o.title}
                 className="rounded-3xl border border-slate-200 bg-slate-50 p-8 transition-all hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-navy-700 text-3xl">
-                  {o.icon}
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-navy-900 text-cyan-300">
+                  <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d={o.path} /></svg>
                 </div>
                 <h3 className="mt-6 text-xl font-extrabold text-navy-900">{o.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{o.desc}</p>
