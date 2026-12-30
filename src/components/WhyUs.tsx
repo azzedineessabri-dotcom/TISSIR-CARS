@@ -30,6 +30,19 @@ const techs = [
   { name: "Active Directory", mono: "AD" },
   { name: "VMware", logo: "/logos/vmware.svg" },
   { name: "Microsoft 365", mono: "M365" },
+  { name: "Dell", logo: "/logos/dell.svg" },
+  { name: "HP", logo: "/logos/hp.svg" },
+  { name: "Lenovo", logo: "/logos/lenovo.svg" },
+  { name: "Ubiquiti", logo: "/logos/ubiquiti.svg" },
+  { name: "MikroTik", logo: "/logos/mikrotik.svg" },
+  { name: "Citrix", logo: "/logos/citrix.svg" },
+  { name: "Red Hat", logo: "/logos/redhat.svg" },
+  { name: "Ubuntu", logo: "/logos/ubuntu.svg" },
+  { name: "Debian", logo: "/logos/debian.svg" },
+  { name: "Synology", logo: "/logos/synology.svg" },
+  { name: "QNAP", logo: "/logos/qnap.svg" },
+  { name: "Netgear", logo: "/logos/netgear.svg" },
+  { name: "Huawei", logo: "/logos/huawei.svg" },
 ];
 
 export default function WhyUs() {
@@ -80,7 +93,7 @@ export default function WhyUs() {
                     src={t.logo}
                     alt={`Logo ${t.name}`}
                     loading="lazy"
-                    className="h-9 w-auto max-w-[120px] object-contain opacity-70 brightness-0 invert transition group-hover:opacity-100"
+                    className="h-9 w-auto max-w-[120px] object-contain opacity-90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)] transition group-hover:scale-105 group-hover:opacity-100"
                   />
                 ) : (
                   <span className="flex h-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-600/20 px-3 font-display text-sm font-bold tracking-wider text-cyan-300 ring-1 ring-inset ring-cyan-400/25 transition group-hover:text-cyan-200">
