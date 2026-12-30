@@ -39,3 +39,7 @@ h1, h2 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
 @keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .animate-bar { transform-origin: bottom; animation: bar-grow 1s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 45s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
