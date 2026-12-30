@@ -36,7 +36,7 @@ export default function Header() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
         <Link to="/" className="flex items-center gap-3" aria-label="Sannad Tech Solutions">
           <span className="flex items-center gap-3">
-            <img src="/logo-sts-mark.jpg" alt="STS" className="h-11 w-auto rounded-lg object-contain" />
+            <img src="/logo-sts-mark.jpg" alt="STS" className="h-11 w-11 rounded-full object-cover ring-1 ring-white/15" />
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-display text-[15px] font-bold tracking-tight text-white">Sannad<span className="text-cyan-400">tech</span></span>
               <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-400">Solutions</span>

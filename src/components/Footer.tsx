@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <Link to="/" className="inline-block" aria-label="Sannad Tech Solutions">
-              <img src="/logo-sts.jpg" alt="Sannadtech Solutions — STS" className="h-20 w-auto rounded-xl object-contain" />
+              <img src="/logo-sts.jpg" alt="Sannadtech Solutions — STS" className="h-24 w-24 rounded-full object-cover ring-1 ring-white/15" />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
               Ingénierie systèmes, réseaux et cybersécurité. Des infrastructures fiables,
