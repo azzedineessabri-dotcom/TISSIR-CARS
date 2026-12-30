@@ -1,4 +1,21 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// Captcha anti-robot (Cloudflare Turnstile, équivalent "Je ne suis pas un robot").
+// ⚠️ Remplacer par la vraie clé : dash.cloudflare.com > Turnstile > Add site (gratuit),
+// domaines : sannad-tech.vercel.app + localhost. Clé de test ci-dessous = toujours passe.
+const TURNSTILE_SITE_KEY =
+  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) || "1x00000000000000000000AA";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+      reset: (id?: string) => void;
+      getResponse: (id?: string) => string | undefined;
+    };
+    onTurnstileLoad?: () => void;
+  }
+}
 
 const contactInfo = [
   { label: "Adresse", value: "Casablanca, Maroc", path: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" },
@@ -8,10 +25,45 @@ const contactInfo = [
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [captchaError, setCaptchaError] = useState(false);
+  const captchaRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const render = () => {
+      if (captchaRef.current && window.turnstile && widgetIdRef.current === null) {
+        widgetIdRef.current = window.turnstile.render(captchaRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "light",
+          callback: () => setCaptchaError(false),
+          "expired-callback": () => setCaptchaError(true),
+          "error-callback": () => setCaptchaError(true),
+        });
+      }
+    };
+    window.onTurnstileLoad = render;
+    if (window.turnstile) render();
+    else if (!document.querySelector('script[src*="turnstile/v0/api.js"]')) {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad";
+      s.async = true;
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const token =
+      widgetIdRef.current !== null && window.turnstile
+        ? window.turnstile.getResponse(widgetIdRef.current)
+        : "";
+    if (!token) {
+      setCaptchaError(true);
+      return;
+    }
     setSent(true);
+    window.turnstile?.reset(widgetIdRef.current ?? undefined);
     setTimeout(() => setSent(false), 5000);
   };
 
@@ -84,6 +136,16 @@ export default function Contact() {
                   placeholder="Décrivez votre besoin..."
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition-colors placeholder:text-slate-400 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"
                 />
+              </div>
+
+              {/* Captcha anti-robot — Je ne suis pas un robot (Cloudflare Turnstile) */}
+              <div>
+                <div ref={captchaRef} className="flex justify-center sm:justify-start" />
+                {captchaError && (
+                  <p className="mt-2 text-sm font-medium text-red-600">
+                    Merci de cocher « Je ne suis pas un robot » avant d'envoyer.
+                  </p>
+                )}
               </div>
 
               <button
