@@ -71,6 +71,43 @@ export default async function handler(req: Request): Promise<Response> {
   // Envoi email : Resend si configuré, sinon SendGrid (clés déjà présentes sur Vercel).
   const text = `Nom: ${nom}\nEntreprise: ${entreprise}\nTéléphone: ${tel}\nEmail: ${email}\n\n${message}`;
   const subject = `Nouveau message site — ${nom || email}`;
+
+  const esc = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const row = (label: string, value: string) =>
+    value
+      ? `<tr><td style="padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;background:#f1f5f9;border-bottom:1px solid #e2e8f0;width:130px;vertical-align:top;">${label}</td><td style="padding:10px 14px;font-size:15px;color:#0f172a;border-bottom:1px solid #e2e8f0;">${value}</td></tr>`
+      : "";
+  const html = `<!doctype html><html><body style="margin:0;padding:0;background:#e8eef7;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e8eef7;padding:28px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 10px 35px rgba(8,18,38,.18);">
+        <tr><td style="background:#081226;padding:26px 32px;">
+          <img src="https://sannad-tech.vercel.app/logo-sts.jpg" alt="Sannad Tech Solutions" width="72" height="72" style="display:block;border-radius:50%;background:#081226;">
+          <div style="margin-top:14px;font-size:21px;font-weight:bold;color:#ffffff;">Nouveau message depuis votre site</div>
+          <div style="margin-top:4px;font-size:13px;color:#7dd3fc;">sannad-tech.vercel.app — Formulaire de contact</div>
+        </td></tr>
+        <tr><td style="padding:8px 18px 0 18px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;border-collapse:separate;">
+            ${row("Nom", esc(nom))}
+            ${row("Entreprise", esc(entreprise))}
+            ${row("Téléphone", tel ? `<a href="tel:${esc(tel.replace(/\s/g, ""))}" style="color:#0891b2;text-decoration:none;font-weight:bold;">${esc(tel)}</a>` : "")}
+            ${row("Email", `<a href="mailto:${esc(email)}" style="color:#0891b2;text-decoration:none;font-weight:bold;">${esc(email)}</a>`)}
+            ${row("Message", esc(message).replace(/\n/g, "<br>"))}
+          </table>
+        </td></tr>
+        <tr><td style="padding:20px 32px 6px 32px;">
+          <a href="mailto:${esc(email)}?subject=Re:%20Votre%20message%20sur%20sannad-tech.vercel.app" style="display:inline-block;background:#06b6d4;color:#081226;font-weight:bold;font-size:14px;text-decoration:none;padding:12px 22px;border-radius:999px;">Répondre à ${esc(nom || email)}</a>
+        </td></tr>
+        <tr><td style="padding:16px 32px 26px 32px;font-size:12px;line-height:1.6;color:#64748b;">
+          Répondez directement à cet email pour contacter l'expéditeur.<br>
+          <strong style="color:#0f172a;">Sannad Tech Solutions</strong> — Ingénierie Systèmes &amp; Réseaux, Casablanca<br>
+          +212 6 95 53 11 19 · sannadtechsolutions@gmail.com
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
   let delivered = false;
   let provider = "none";
   let providerStatus = 0;
@@ -89,6 +126,7 @@ export default async function handler(req: Request): Promise<Response> {
         reply_to: email,
         subject,
         text,
+        html,
       }),
     });
     providerStatus = r.status;
@@ -106,7 +144,10 @@ export default async function handler(req: Request): Promise<Response> {
         from: { email: process.env.MAIL_FROM },
         reply_to: { email },
         subject,
-        content: [{ type: "text/plain", value: text }],
+        content: [
+          { type: "text/plain", value: text },
+          { type: "text/html", value: html },
+        ],
       }),
     });
     providerStatus = r.status;
