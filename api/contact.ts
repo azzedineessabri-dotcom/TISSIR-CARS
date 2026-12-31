@@ -1,4 +1,5 @@
 // @ts-nocheck
+// Email delivery: Resend (primary, RESEND_API_KEY) puis SendGrid (fallback, clés existantes).
 export const config = { runtime: "edge" };
 // POST /api/contact — vérification Turnstile côté serveur (gratuite), validation, anti-spam.
 // Env requis sur Vercel : TURNSTILE_SECRET_KEY (secret du widget Cloudflare).
