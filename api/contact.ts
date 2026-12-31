@@ -67,9 +67,15 @@ export default async function handler(req: Request): Promise<Response> {
   const result = await verify.json().catch(() => ({}));
   if (!result.success) return json({ ok: false, error: "captcha_failed" }, 403);
 
-  // Envoi email via Resend si la clé est configurée (sinon : vérifié + loggé).
+  // Envoi email : Resend si configuré, sinon SendGrid (clés déjà présentes sur Vercel).
+  const text = `Nom: ${nom}\nEntreprise: ${entreprise}\nTéléphone: ${tel}\nEmail: ${email}\n\n${message}`;
+  const subject = `Nouveau message site — ${nom || email}`;
   let delivered = false;
+  let provider = "none";
+  let providerStatus = 0;
+
   if (process.env.RESEND_API_KEY) {
+    provider = "resend";
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -80,14 +86,36 @@ export default async function handler(req: Request): Promise<Response> {
         from: process.env.RESEND_FROM || "onboarding@resend.dev",
         to: ["sannadtechsolutions@gmail.com"],
         reply_to: email,
-        subject: `Nouveau message site — ${nom || email}`,
-        text: `Nom: ${nom}\nEntreprise: ${entreprise}\nTéléphone: ${tel}\nEmail: ${email}\n\n${message}`,
+        subject,
+        text,
       }),
     });
+    providerStatus = r.status;
     delivered = r.ok;
-  } else {
-    console.log("[contact] verified submission", { nom, entreprise, tel, email, message });
+  } else if (process.env.SENDGRID_API_KEY && process.env.MAIL_FROM) {
+    provider = "sendgrid";
+    const r = await fetch("https://api.sendgrid.com/v3/mail/send", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${process.env.SENDGRID_API_KEY}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: "sannadtechsolutions@gmail.com" }] }],
+        from: { email: process.env.MAIL_FROM },
+        reply_to: { email },
+        subject,
+        content: [{ type: "text/plain", value: text }],
+      }),
+    });
+    providerStatus = r.status;
+    delivered = r.status === 202;
+    if (!delivered) console.log("[contact] sendgrid error", providerStatus, await r.text().catch(() => ""));
   }
+
+  console.log("[contact] submission", { provider, providerStatus, delivered, nom, email });
+  if (provider === "none") return json({ ok: false, error: "email_not_configured" }, 503);
+  if (!delivered) return json({ ok: false, error: "email_failed" }, 502);
 
   return json({ ok: true, delivered });
 }
