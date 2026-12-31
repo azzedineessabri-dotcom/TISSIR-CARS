@@ -26,7 +26,7 @@ const techs = [
   { name: "Aruba", logo: "/logos/aruba.svg" },
   { name: "Sophos", logo: "/logos/sophos.svg" },
   { name: "FortiGate", logo: "/logos/fortinet.svg" },
-  { name: "Wazuh", logo: "/logos/wazuh.svg" },
+  { name: "Wazuh", logo: "/logos/wazuh.png" },
   { name: "Zabbix", logo: "/logos/zabbix.svg" },
   { name: "Palo Alto Networks", logo: "/logos/paloaltonetworks.svg" },
   { name: "WatchGuard", logo: "/logos/watchguard.svg" },
