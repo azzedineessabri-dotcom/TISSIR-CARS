@@ -77,9 +77,12 @@ export default function Contact() {
       setSent(true);
       e.currentTarget.reset();
       setTimeout(() => setSent(false), 6000);
-    } catch {
+    } catch (err) {
+      const code = err instanceof Error ? err.message : "";
       setSubmitError(
-        "Impossible d'envoyer le message pour le moment. Réessayez ou contactez-nous au +212 6 95 53 11 19."
+        code === "captcha_failed"
+          ? "Vérification anti-robot expirée. Attendez que le widget affiche « Succès », puis réessayez."
+          : "Impossible d'envoyer le message pour le moment. Réessayez ou contactez-nous au +212 6 95 53 11 19."
       );
     } finally {
       setSending(false);
