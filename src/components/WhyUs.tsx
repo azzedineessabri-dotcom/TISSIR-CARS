@@ -89,7 +89,7 @@ export default function WhyUs() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-3xl border border-white/[0.08] bg-white/[0.02] px-8 py-9 text-center backdrop-blur">
+        <div className="mt-14 rounded-3xl bg-white px-8 py-9 text-center shadow-2xl shadow-black/30">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
             Technologies &amp; partenaires
           </p>
@@ -98,21 +98,21 @@ export default function WhyUs() {
             {[...techs, ...techs].map((t, i) => (
               <div
                 key={`${t.name}-${i}`}
-                className="group flex w-44 shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.07] bg-navy-900/50 px-4 py-6 transition-all duration-300 hover:border-cyan-400/30 hover:bg-white/[0.05]"
+                className="group flex w-44 shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:shadow-md"
               >
                 {t.logo ? (
                   <img
                     src={t.logo}
                     alt={`Logo ${t.name}`}
                     loading="lazy"
-                    className="h-9 w-auto max-w-[120px] object-contain opacity-90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)] transition group-hover:scale-105 group-hover:opacity-100"
+                    className="h-9 w-auto max-w-[120px] object-contain transition group-hover:scale-105"
                   />
                 ) : (
-                  <span className="flex h-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-600/20 px-3 font-display text-sm font-bold tracking-wider text-cyan-300 ring-1 ring-inset ring-cyan-400/25 transition group-hover:text-cyan-200">
+                  <span className="flex h-10 items-center justify-center rounded-xl bg-navy-900 px-3 font-display text-sm font-bold tracking-wider text-cyan-300 ring-1 ring-inset ring-cyan-400/25 transition group-hover:text-cyan-200">
                     {t.mono}
                   </span>
                 )}
-                <span className="text-sm font-semibold tracking-wide text-slate-300 transition group-hover:text-white">
+                <span className="text-sm font-semibold tracking-wide text-slate-600 transition group-hover:text-navy-900">
                   {t.name}
                 </span>
               </div>
